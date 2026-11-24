@@ -34,3 +34,4 @@ class CheckoutOtpMail extends Mailable implements ShouldQueue
         );
     }
 }
+

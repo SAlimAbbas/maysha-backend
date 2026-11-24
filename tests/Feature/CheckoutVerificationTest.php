@@ -159,3 +159,4 @@ class CheckoutVerificationTest extends TestCase
             ->assertJsonPath('success', true);
     }
 }
+

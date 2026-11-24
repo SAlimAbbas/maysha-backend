@@ -146,3 +146,4 @@ class CheckoutVerificationController extends Controller
         return false;
     }
 }
+
