@@ -17,8 +17,12 @@ class Review extends Model
         'title',
         'comment',
         'images',
+        'age',
+        'skin_type',
+        'skin_concerns',
         'is_verified',
         'is_approved',
+        'is_featured',
         'helpful_count',
     ];
 
@@ -27,6 +31,7 @@ class Review extends Model
         'images' => 'array',
         'is_verified' => 'boolean',
         'is_approved' => 'boolean',
+        'is_featured' => 'boolean',
         'helpful_count' => 'integer',
     ];
 

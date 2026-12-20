@@ -8,6 +8,7 @@ use App\Http\Resources\CategoryResource;
 use App\Http\Resources\ConcernResource;
 use App\Http\Resources\ProductResource;
 use App\Http\Resources\ReviewResource;
+use App\Http\Resources\VideoShortResource;
 use App\Http\Traits\ApiResponse;
 use App\Models\Banner;
 use App\Models\Category;
@@ -15,6 +16,7 @@ use App\Models\Concern;
 use App\Models\Product;
 use App\Models\Review;
 use App\Models\SiteSetting;
+use App\Models\VideoShort;
 use App\Services\CatalogCacheService;
 use Illuminate\Http\JsonResponse;
 
@@ -78,14 +80,23 @@ class HomeController extends Controller
             $reviews = Review::approved()
                 ->where('rating', '>=', 4)
                 ->with('product')
+                ->orderBy('is_featured', 'desc')
                 ->orderBy('helpful_count', 'desc')
-                ->take(6)
+                ->orderBy('id', 'desc')
+                ->take(9)
                 ->get();
 
             $announcements = SiteSetting::get('announcement_messages', [
                 'Free Express Shipping on Orders Above ₹999',
                 'Get 10% Off on Your First Order with Code MAYSHA10',
             ]);
+
+            $shorts = VideoShort::with(['product.media'])
+                ->where('is_active', true)
+                ->orderBy('sort_order', 'asc')
+                ->orderBy('id', 'desc')
+                ->take(12)
+                ->get();
 
             return [
                 'banners' => BannerResource::collection($banners),
@@ -94,6 +105,7 @@ class HomeController extends Controller
                 'bestsellers' => ProductResource::collection($bestsellers),
                 'newLaunches' => ProductResource::collection($newLaunches),
                 'featuredReviews' => ReviewResource::collection($reviews),
+                'shorts' => VideoShortResource::collection($shorts),
                 'announcements' => $announcements,
             ];
         });

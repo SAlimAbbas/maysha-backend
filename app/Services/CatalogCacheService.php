@@ -86,10 +86,27 @@ class CatalogCacheService
     public static function invalidateBanners(): void
     {
         static::invalidateTags(['banners', 'home']);
+        Cache::forget('tag:home_banners_products_categories:storefront:home:aggregate');
+        Cache::forget('tag:banners_home:banners:active');
+    }
+
+    public static function invalidateShorts(): void
+    {
+        static::invalidateTags(['shorts', 'home']);
+        Cache::forget('tag:shorts_home:shorts:active');
+        Cache::forget('tag:home_banners_products_categories:storefront:home:aggregate');
+    }
+
+    public static function invalidateReviews(): void
+    {
+        static::invalidateTags(['reviews', 'home', 'products']);
+        Cache::forget('tag:home_banners_products_categories:storefront:home:aggregate');
     }
 
     public static function invalidateSettings(): void
     {
         static::invalidateTags(['settings', 'home']);
+        Cache::forget('tag:home_banners_products_categories:storefront:home:aggregate');
+        Cache::forget('tag:settings_home:store:info');
     }
 }

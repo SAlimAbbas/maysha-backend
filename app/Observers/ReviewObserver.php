@@ -11,12 +11,14 @@ class ReviewObserver
     {
         $this->recalculateProductRating($review);
         CatalogCacheService::invalidateProducts();
+        CatalogCacheService::invalidateReviews();
     }
 
     public function deleted(Review $review): void
     {
         $this->recalculateProductRating($review);
         CatalogCacheService::invalidateProducts();
+        CatalogCacheService::invalidateReviews();
     }
 
     protected function recalculateProductRating(Review $review): void

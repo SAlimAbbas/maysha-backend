@@ -30,9 +30,18 @@ class ReviewController extends Controller
             $query->whereHas('product', fn ($q) => $q->where('slug', $slug));
         }
 
-        $reviews = $query->orderBy('helpful_count', 'desc')
-            ->orderBy('id', 'desc')
-            ->paginate(10);
+        if ($request->boolean('featured')) {
+            $query->where('rating', '>=', 4)
+                ->orderBy('is_featured', 'desc')
+                ->orderBy('helpful_count', 'desc')
+                ->orderBy('id', 'desc');
+        } else {
+            $query->orderBy('helpful_count', 'desc')
+                ->orderBy('id', 'desc');
+        }
+
+        $perPage = min(30, max(1, (int) $request->input('per_page', 12)));
+        $reviews = $query->paginate($perPage);
 
         return $this->success(
             ReviewResource::collection($reviews->items()),

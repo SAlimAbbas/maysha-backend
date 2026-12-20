@@ -18,11 +18,17 @@ class ReviewResource extends JsonResource
             'rating' => (int) $this->rating,
             'date' => $this->created_at ? $this->created_at->format('M d, Y') : '',
             'isVerified' => (bool) $this->is_verified,
+            'isApproved' => (bool) $this->is_approved,
+            'isFeatured' => (bool) ($this->is_featured ?? false),
             'title' => $this->title ?? '',
             'comment' => $this->comment,
             'images' => $this->images ?? [],
+            'age' => $this->age ?? null,
+            'skinType' => $this->skin_type ?? null,
+            'skinConcerns' => $this->skin_concerns ?? null,
             'productId' => (string) $this->product_id,
             'productName' => $this->product?->name ?? '',
+            'productSlug' => $this->product?->slug ?? '',
             'helpfulCount' => (int) $this->helpful_count,
         ];
     }

@@ -109,6 +109,10 @@ Route::prefix('v1')->group(function () {
         // Banners (Storefront Read)
         Route::get('/banners', [BannerController::class, 'index']);
 
+        // Maysha Shorts (Public Active Video Feedbacks & View Counter)
+        Route::get('/shorts', [\App\Http\Controllers\Api\V1\VideoShortController::class, 'index']);
+        Route::post('/shorts/{id}/view', [\App\Http\Controllers\Api\V1\VideoShortController::class, 'trackView']);
+
         // Reviews (Public Read)
         Route::get('/reviews', [ReviewController::class, 'index']);
         Route::post('/reviews/{id}/helpful', [ReviewController::class, 'voteHelpful']);
@@ -185,10 +189,19 @@ Route::prefix('v1')->group(function () {
         Route::match(['put', 'patch'], '/orders/{id}/status', [AdminOrderController::class, 'updateStatus']);
         Route::post('/orders/{id}/refund', [AdminOrderController::class, 'refund']);
 
-        // Reviews Moderation
+        // Reviews Moderation & Admin Creation
         Route::get('/reviews', [AdminReviewController::class, 'index']);
+        Route::post('/reviews', [AdminReviewController::class, 'store']);
+        Route::put('/reviews/{id}', [AdminReviewController::class, 'update']);
         Route::match(['put', 'patch'], '/reviews/{id}/approve', [AdminReviewController::class, 'approve']);
         Route::delete('/reviews/{id}', [AdminReviewController::class, 'destroy']);
+
+        // Maysha Shorts Video Management (Max 12)
+        Route::get('/shorts', [\App\Http\Controllers\Api\V1\VideoShortController::class, 'adminIndex']);
+        Route::post('/shorts', [\App\Http\Controllers\Api\V1\VideoShortController::class, 'store']);
+        Route::put('/shorts/{id}', [\App\Http\Controllers\Api\V1\VideoShortController::class, 'update']);
+        Route::delete('/shorts/{id}', [\App\Http\Controllers\Api\V1\VideoShortController::class, 'destroy']);
+        Route::post('/shorts/reorder', [\App\Http\Controllers\Api\V1\VideoShortController::class, 'reorder']);
 
         // Media Management (Cloudflare direct upload)
         Route::get('/media', [MediaController::class, 'index']);
